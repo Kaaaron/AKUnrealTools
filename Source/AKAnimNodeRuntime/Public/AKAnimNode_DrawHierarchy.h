@@ -49,6 +49,8 @@ struct PLUGIN_API FAKAnimNode_DrawHierarchy: public FAnimNode_SkeletalControlBas
 	UPROPERTY(EditAnywhere, meta = (ClampMin = 0, EditCondition="Mode != EAKDrawHierarchyMode::WholeHierarchy", EditConditionHides), Category = DrawHierarchy)
 	int Depth = 0;
 
+	virtual void GatherDebugData(FNodeDebugData& DebugData) override;
+	
 #if ENABLE_ANIM_DEBUG	
 	bool bRequestDraw = false;
 	

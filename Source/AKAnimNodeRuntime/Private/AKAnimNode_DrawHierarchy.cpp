@@ -9,15 +9,24 @@
 #include UE_INLINE_GENERATED_CPP_BY_NAME(AKAnimNode_DrawHierarchy)
 
 #if ENABLE_ANIM_DEBUG
-
 static TAutoConsoleVariable<bool> CVarEnableDrawHierarchyAnimNode(
 TEXT("a.AnimNode.DrawHierarchy"),
 	true,
 	TEXT("Enables debug drawing via DrawHierarchy AKAnimNodes."));
+#endif
 
+void FAKAnimNode_DrawHierarchy::GatherDebugData(FNodeDebugData& DebugData)
+{
+	DECLARE_SCOPE_HIERARCHICAL_COUNTER_ANIMNODE(GatherDebugData)
+	DebugData.AddDebugItem(DebugData.GetNodeName(this));
+	
+	ComponentPose.GatherDebugData(DebugData);
+}
+
+#if ENABLE_ANIM_DEBUG
 void FAKAnimNode_DrawHierarchy::InitializeBoneReferences(const FBoneContainer& RequiredBones)
 {
-	FAnimNode_SkeletalControlBase::InitializeBoneReferences(RequiredBones);
+	DECLARE_SCOPE_HIERARCHICAL_COUNTER_ANIMNODE(InitializeBoneReferences)
 	
 	if (Mode == EAKDrawHierarchyMode::WholeHierarchy)
 		{ return; }
@@ -33,6 +42,8 @@ void FAKAnimNode_DrawHierarchy::InitializeBoneReferences(const FBoneContainer& R
 
 bool FAKAnimNode_DrawHierarchy::IsValidToEvaluate(const USkeleton* Skeleton, const FBoneContainer& RequiredBones)
 {
+	DECLARE_SCOPE_HIERARCHICAL_COUNTER_ANIMNODE(IsValidToEvaluate)
+	
 	if (Mode == EAKDrawHierarchyMode::WholeHierarchy)
 		{ return RequiredBones.GetNumBones() > 0; }
 	
@@ -42,7 +53,7 @@ bool FAKAnimNode_DrawHierarchy::IsValidToEvaluate(const USkeleton* Skeleton, con
 void FAKAnimNode_DrawHierarchy::EvaluateSkeletalControl_AnyThread(FComponentSpacePoseContext& Output,
                                                                   TArray<FBoneTransform>& OutBoneTransforms)
 {
-	FAnimNode_SkeletalControlBase::EvaluateSkeletalControl_AnyThread(Output, OutBoneTransforms);
+	DECLARE_SCOPE_HIERARCHICAL_COUNTER_ANIMNODE(EvaluateSkeletalControl_AnyThread)
 	
 	if (!Output.AnimInstanceProxy)
 	{

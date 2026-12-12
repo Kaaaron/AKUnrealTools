@@ -1,8 +1,8 @@
 ﻿using UnrealBuildTool;
 
-public class AKAnimationRuntime : ModuleRules
+public class AKAnimToolsRuntime : ModuleRules
 {
-    public AKAnimationRuntime(ReadOnlyTargetRules Target) : base(Target)
+    public AKAnimToolsRuntime(ReadOnlyTargetRules Target) : base(Target)
     {
         PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 

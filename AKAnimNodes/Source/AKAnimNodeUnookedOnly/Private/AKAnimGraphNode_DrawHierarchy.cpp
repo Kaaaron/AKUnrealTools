@@ -10,6 +10,11 @@
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(AKAnimGraphNode_DrawHierarchy)
 
+FText UAKAnimGraphNode_DrawHierarchy::GetNodeTitle(ENodeTitleType::Type TitleType) const
+{
+	return FText::FromString(TEXT("Draw Hierarchy"));
+}
+
 void UAKAnimGraphNode_DrawHierarchy::Draw(FPrimitiveDrawInterface* PDI,
                                           USkeletalMeshComponent* PreviewSkelMeshComp) const
 {
@@ -68,4 +73,9 @@ void UAKAnimGraphNode_DrawHierarchy::CopyNodeDataToPreviewNode(FAnimNode_Base* I
 	Preview->Size = Node.Size;
 	Preview->Color = Node.Color;
 	Preview->Depth = Node.Depth;
+}
+
+FText UAKAnimGraphNode_DrawHierarchy::GetControllerDescription() const
+{
+	return FText::FromString(TEXT("Draw a hierarchy of joints for debug purposes."));
 }

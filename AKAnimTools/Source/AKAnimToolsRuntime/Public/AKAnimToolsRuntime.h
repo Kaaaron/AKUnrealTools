@@ -5,6 +5,6 @@
 #include "CoreMinimal.h"
 #include "Modules/ModuleManager.h"
 
-class FAKAnimationRuntimeModule : public IModuleInterface
+class FAKAnimToolsRuntimeModule : public IModuleInterface
 {
 };

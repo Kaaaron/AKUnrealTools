@@ -17,6 +17,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = Settings)
 	FAKAnimNode_DrawHierarchy Node;
 	
+	// Begin UEdGraphNode Interface
+	virtual FText GetNodeTitle(ENodeTitleType::Type TitleType) const override;
+	// End UEdGraphNode Interface
+	
 	// Begin UAnimGraphNode_Base Interface
 	virtual void Draw(FPrimitiveDrawInterface* PDI, USkeletalMeshComponent* PreviewSkelMeshComp) const override;
 	virtual void ValidateAnimNodeDuringCompilation(USkeleton* ForSkeleton, FCompilerResultsLog& MessageLog) override;
@@ -26,6 +30,7 @@ public:
 	// End UAnimGraphNode_Base Interface
 protected:
 	// Begin UAnimGraphNode_SkeletalControlBase Interface
+	virtual FText GetControllerDescription() const override;
 	virtual const FAnimNode_SkeletalControlBase* GetNode() const override { return &Node; }
 	// End UAnimGraphNode_SkeletalControlBase Interface
 };

@@ -8,7 +8,7 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "AKReferenceSkeletonLibrary.generated.h"
 
-#define PLUGIN_API AKANIMATIONRUNTIME_API
+#define PLUGIN_API AKANIMTOOLSRUNTIME_API
 
 USTRUCT(BlueprintType)
 struct PLUGIN_API FBlueprintReferenceSkeleton

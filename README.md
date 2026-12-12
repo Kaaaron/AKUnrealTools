@@ -1,8 +1,8 @@
 # Hello there
 
-This is my([Aaron Kemner](https://www.aaronkemner.com/)) personal collection of tools 'n gadgets for UE5, nicely wrapped up in a Plugin for ease of use.
+This is my([Aaron Kemner](https://www.aaronkemner.com/)) personal collection of tools 'n gadgets for UE5, nicely wrapped up in Plugins for ease of use.
 
-# Notable Feature:
+# Notable Features:
 ## Blueprint Reference Skeleton Function Library
 Exposes `FReferenceSkeleton` to Blueprints via `FBlueprintReferenceSkeleton` as well as functions that use it
 
